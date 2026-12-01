@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,102 +8,47 @@
 </head>
 <body>
 <header class="top">
-  <div class="eyebrow">TOKEN RADAR &middot; MODEL RADAR-3 &middot; SEALED SNAPSHOT ONLY</div>
-  <h1>Which pre-token protocol is worth farming next?</h1>
-  <p class="lede">Every protocol below records no token and is not a wrapped, staked or bridged product of one that trades. Each is ranked by an implied launch value fitted from 119 traded protocols — log market cap on log TVL, with a per-category effect — and each carries the steps to farm it.</p>
-  <p class="facts" id="facts"></p>
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Pre-token protocols, ranked by what a launch would be worth — fitted from the traded comps in the sealed snapshot, not from a TVL table.</p>
+  </div>
+  <div class="badges" id="badges"></div>
 </header>
-
-<section class="stats" id="stats" aria-label="Board facts"></section>
-
-<nav class="tabs" aria-label="Views">
-  <button class="tab on" data-tab="board" type="button">Board</button>
-  <button class="tab" data-tab="live" type="button">Live tokens</button>
-  <button class="tab" data-tab="model" type="button">Model &amp; blind test</button>
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Board</button>
+  <button data-tab="live">Live tokens</button>
+  <button data-tab="model">Model &amp; blind test</button>
 </nav>
-
 <main>
-<section id="tab-board" class="pane on">
-  <div class="controls">
-    <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
-    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
-    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
-    <select id="verdict" aria-label="Verdict">
-      <option value="">All verdicts</option><option>Farm</option><option>Thin</option><option>Skip</option>
-    </select>
-    <select id="pool" aria-label="Pool">
-      <option value="">Watchlist + early</option><option value="watchlist">Watchlist only</option><option value="early">Early only</option>
-    </select>
-    <select id="sort" aria-label="Sort">
-      <option value="implied">Sort: implied value</option>
-      <option value="tvl">Sort: TVL</option>
-      <option value="change">Sort: 7-day change</option>
-      <option value="name">Sort: name</option>
-    </select>
-  </div>
-  <p class="count" id="count"></p>
-  <div class="tablewrap">
-  <table>
-    <thead><tr>
-      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
-      <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th><th>Verdict</th><th></th>
-    </tr></thead>
-    <tbody id="tbody"></tbody>
-  </table>
-  </div>
-  <p class="note">Implied value is the entry&rsquo;s own claim from the fitted model, never a promise of a launch. &ldquo;Records no token&rdquo; means the snapshot records none — a protocol on this board may still have a token its record does not carry.</p>
-</section>
-
-<section id="tab-live" class="pane">
-  <p class="note">These tokens already trade, so they are not farmable launches. They are shown so the board&rsquo;s pre-token separation can be checked: the 30 largest traded protocols by market cap, with the mcap/TVL ratio the model was fitted on.</p>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">mcap / TVL</th></tr></thead>
-    <tbody id="livebody"></tbody>
-  </table>
-  </div>
-</section>
-
-<section id="tab-model" class="pane">
-  <h2>The model</h2>
-  <p id="formula" class="formula"></p>
-  <p class="note" id="modelnotes"></p>
-  <h3>Blind test — repeated 5-fold cross-validation</h3>
-  <p class="note">Each of the 119 traded comps is held out in turn, the model is fitted on the rest, and the prediction is scored against the comp&rsquo;s real market cap. Five repeats, five folds, 595 predictions. &ldquo;Within 2&times;&rdquo; is symmetric: the prediction lies between half and twice the actual market cap. The v1 baseline (per-category median mcap/TVL) runs through the exact same splits.</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Model</th><th class="num">Median miss</th><th class="num">Within 2&times;</th><th class="num">Within 3&times;</th><th class="num">Mean |log error|</th></tr></thead>
-    <tbody id="blindbody"></tbody>
-  </table></div>
-  <h3>Per-fold medians, first repeat</h3>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Fold</th><th class="num">Protocols</th><th class="num">Median miss</th><th class="num">Within 2&times;</th></tr></thead>
-    <tbody id="foldbody"></tbody>
-  </table></div>
-  <h3>Per-category blind test</h3>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Category</th><th class="num">Held-out</th><th class="num">Median miss</th><th class="num">Within 2&times;</th></tr></thead>
-    <tbody id="catbody"></tbody>
-  </table></div>
-  <h3>TVL against market cap — the fit the board rests on</h3>
-  <p class="note">Each dot is a traded comp. The line is the fitted law before category effects; the amber dots are the board&rsquo;s pre-token protocols at their implied values. Market cap grows far slower than TVL — the fitted slope is about 0.48, not 1 — which is why a plain TVL multiple overvalues the giants.</p>
-  <div id="scatter" class="scatter" role="img" aria-label="Scatter plot of log TVL against log market cap"></div>
-  <h3>Category effects</h3>
-  <p class="note">How far each category sits above or below the global line, in log points. Shrunk toward zero: a category with one or two comps barely moves the prediction. Categories with no traded comp use the global line (effect 0).</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Category</th><th class="num">Effect (log pts)</th><th class="num">&times; on value</th></tr></thead>
-    <tbody id="effbody"></tbody>
-  </table></div>
-  <h3>Verdicts</h3>
-  <p class="note" id="verdictnotes"></p>
-  <h3>What the model cannot do</h3>
-  <p class="note">The median miss is large: the model ranks, it does not price. No snapshot-only model does better — even fitted and scored on the same protocols, the median miss stays near 80%, because market caps span five orders of magnitude at the same TVL. Growth and age were tested as predictors and carry almost no signal (residual correlations about &minus;0.08 and &minus;0.06), so they move the verdict and the risks, not the value, apart from the small growth tilt in the formula. Nothing here is scraped live and no funding round, FDV or farm action is invented: where the snapshot gives no farmable action, the plan says so.</p>
-</section>
+  <section id="tab-board">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+      <select id="verdict" aria-label="Verdict"><option value="">All verdicts</option><option>Farm</option><option>Thin</option><option>Skip</option></select>
+      <select id="category" aria-label="Category"><option value="">All categories</option></select>
+      <select id="sort" aria-label="Sort"><option value="value">Sort: implied value</option><option value="tvl">Sort: TVL</option><option value="growth">Sort: 7-day change</option><option value="age">Sort: age</option></select>
+      <label class="check"><input type="checkbox" id="watchonly"> Watchlist only</label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="split">
+      <div class="tablewrap">
+        <table id="board">
+          <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th><th>Implied value</th><th>Verdict</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <aside class="detail" id="detail"><p class="muted">Click a row to see its detail: implied value, the fit behind it, and the farm plan.</p></aside>
+    </div>
+  </section>
+  <section id="tab-live" hidden>
+    <p class="intro">The comps the model learned from: protocols that already record a token, shown with their real market caps. They are never ranked on the board.</p>
+    <table id="livetable"><thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>MCap / TVL</th></tr></thead><tbody id="liverows"></tbody></table>
+  </section>
+  <section id="tab-model" hidden>
+    <div id="modeltext"></div>
+  </section>
 </main>
-
-<dialog id="dlg"><div id="dlgBody"></div><button id="dlgClose" type="button">Close</button></dialog>
-
 <footer>
-  <p>Token Radar v2 &middot; model radar-3 &middot; built from the sealed snapshot alone. Implied values are this entry&rsquo;s claims, not the house&rsquo;s.</p>
+  <p>Snapshot <span id="asof"></span> · “Records no token” means the snapshot records none — a protocol on the list may still have a token its record does not carry. Implied values are this entry's claims, never the house's. No token launch is predicted, and no farm plan promises an airdrop.</p>
 </footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
